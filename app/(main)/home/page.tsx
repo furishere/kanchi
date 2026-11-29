@@ -1,10 +1,14 @@
-import Heading from "@/components/main/Heading";
+import Heading from "@/components/Heading";
+import Post from "@/components/Post";
 
-export default function Feed(){
-
+export default function Home(){
     return <div>
-        <div>
-            <Heading text="Feed"/>
+        <Heading text="Home"/>
+        <div className="w-full">
+            <div>
+            
+            </div>
         </div>
+        <Post />
     </div>
 }

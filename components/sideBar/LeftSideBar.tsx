@@ -1,81 +1,67 @@
 import Link from "next/link"
+import Bell from "../svg/Bell"
 import Home from "../svg/Home"
-import Notification from "../svg/Notification"
-import Plus from "../svg/Plus"
+import Moderator from "../svg/Moderator"
 import Profile from "../svg/Profile"
 import Search from "../svg/Search"
 import Setting from "../svg/Setting"
 
-export interface NavItem {
-    id :number,
-    name : string,
-    href : string,
-    svg : React.ReactNode
+interface LeftSideBar {
+    id : number
+    name : string
+    href : string
+    icon :  React.ReactNode
 }
 
-export const sideBar : NavItem[] = [
+const leftSidebar: LeftSideBar[] = [
     {
         id : 1,
         name : "Home",
         href : "/home",
-        svg : <Home />
+        icon : <Home />
     },{
-        id : 2,
+        id: 2,
         name : "Explore",
-        href : "/explore",
-        svg : <Search />
+        href :"/explore",
+        icon : <Search />
     },{
-        id : 3,
-        name : "Post",
-        href : "/post",
-        svg : <Plus />
-    }, {
-        id : 4, 
+        id: 3,
         name : "Notifications",
         href : "/notifications",
-        svg : <Notification />
+        icon : <Bell />
     },{
-        id : 5,
+        id : 4,
         name : "Profile",
         href : "/profile",
-        svg : <Profile />
+        icon : <Profile />
     },{
-        id : 6,
-        name : "Settings",
-        href : "/settings",
-        svg : <Setting />
+        id: 5,
+        name : "Setting",
+        href : "/setting",
+        icon : <Setting />
+    },
+    {
+        id: 6,
+        name : "Moderation",
+        href : "/moderation",
+        icon : <Moderator />
     }
-
 ]
 
-export default function LeftSideBar(){
-    return <div className="flex items-end justify-end">
-    <div className="flex flex-col gap-6">
-        <div className= "font-serif italic text-3xl mt-6">
-            kanchi.
-        </div>
-        <div className="flex flex-col">
-            {sideBar
-            .filter(nav => nav.id !== 3)
-            .map(nav => (
-                <Link href={nav.href} key={nav.id}>
-                <div className="flex box-border gap-[14px] h-[44px] px-[14px] w-[220px] font-sans text-gray-4 text-[.95rem] text-foreground rounded-md items-center hover:bg-surface hover:text-foreground">
-                {nav.svg}
-                {nav.name}
-                </div>
+export default function LeftSidebar(){
+    return <div>
+        <div>
+            {leftSidebar.map(item => (
+                <Link
+                className="flex items-center gap-3.5 h-11 px-3.5 rounded-[6px] text-gray-4 text-[0.95rem] font-sans hover:bg-[#f5f5f5] hover:text-foreground"
+                key={item.id}
+                href={item.href}>
+                {item.icon}
+                <span>
+                    {item.name}
+                </span>
                 </Link>
             ))}
         </div>
-        <div >
-            <button className="bg-foreground text-background rounded-[999px] text-[.92rem] gap-[8px] h-[42px] px-[20px] font-[500] items-center cursor-pointer w-[220px]  transition-all duration-150 ease-out
-            hover:opacity-90 active:scale-[0.96]
-            active:opacity-80">
-            <Link href={"/post"}>
-               Write a Confession 
-            </Link>
-            </button>
-        </div>
     </div>
-    </div>
-
 }

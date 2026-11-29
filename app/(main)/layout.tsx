@@ -1,19 +1,22 @@
-import LeftSideBar from "@/components/sideBar/LeftSideBar"
+import LeftSidebar from "@/components/sidebar/LeftSidebar";
+import RightSidebar from "@/components/sidebar/RightSidebar";
+import React from "react";
 
-export default function MainLayout({
+export default function HomeLayout({
     children
 }: {
-    children: React.ReactNode
+    children : React.ReactNode
 }){
-    
-  return <div className="flex w-screen h-screen overflow-hidden">
+    return <div className="flex h-screen overflow-hidden">
     <div className="flex-1 border border-border p-[1rem]">
-      <LeftSideBar />
+      <LeftSidebar />
     </div>
-      <div className="flex-[1.6] border-border overflow-y-auto p-[1rem]">
+      <div className="flex-[1.9] overflow-y-auto">
         {children}
       </div>
       
-      <div className="flex-1 p-[1rem]"></div>
+      <div className="flex-[1.2] p-[1rem]">
+        <RightSidebar />
+      </div>
     </div>
 }
