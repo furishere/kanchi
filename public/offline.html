@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Offline — Kanchi</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: #ffffff;
+      color: #171717;
+      font-family: Georgia, serif;
+      text-align: center;
+    }
+    @media (prefers-color-scheme: dark) {
+      body { background: #000000; color: #ffffff; }
+      a { border-color: #232323; }
+    }
+    h1 { font-weight: 400; font-size: 2rem; margin: 0 0 10px; }
+    p { font-family: system-ui, sans-serif; opacity: 0.7; margin: 0 0 24px; }
+    button {
+      height: 40px;
+      padding: 0 20px;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+      background: transparent;
+      color: inherit;
+      font: 500 0.9rem system-ui, sans-serif;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>You&apos;re offline.</h1>
+    <p>Reconnect to read and share confessions on Kanchi.</p>
+    <button onclick="location.reload()">Try again</button>
+  </main>
+</body>
+</html>

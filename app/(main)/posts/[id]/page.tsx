@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
+import Loader from "@/components/Loader";
 import PostCard from "@/components/PostCard";
 import {
   CommentItem,
@@ -111,7 +112,7 @@ export default function PostDetailPage() {
 
       <div className="px-4 sm:px-6">
         {loading ? (
-          <div className="py-12 font-sans text-gray-4">Loading…</div>
+          <Loader label="Opening confession…" />
         ) : !post ? (
           <div className="text-center py-20 font-sans text-gray-4">
             <div className="font-serif text-[2rem] text-foreground/70 mb-2">

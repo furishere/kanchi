@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
+import Loader from "@/components/Loader";
 
 interface ModReport {
   id: string;
@@ -73,7 +74,7 @@ export default function ModerationPage() {
 
       <div className="px-4 sm:px-6 pt-4">
         {loading ? (
-          <div className="py-12 font-sans text-gray-4">Loading…</div>
+          <Loader label="Loading moderation queue…" />
         ) : error ? (
           <div className="text-center py-20 font-sans text-gray-4">
             <div className="font-serif text-[2rem] text-foreground/70">

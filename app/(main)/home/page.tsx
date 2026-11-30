@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
+import Loader from "@/components/Loader";
 import PostCard from "@/components/PostCard";
 import { MOODS, Mood, PostItem } from "@/lib/kanchi-ui";
 
@@ -115,14 +116,7 @@ export default function HomePage() {
         </button>
 
         {loading ? (
-          <div className="divide-y divide-gray-2 mt-2">
-            {[1, 2, 3].map((i) => (
-              <div key={i} className="py-6 space-y-3">
-                <div className="h-4 w-32 bg-gray-2 rounded animate-pulse" />
-                <div className="h-16 w-full bg-gray-1 rounded animate-pulse" />
-              </div>
-            ))}
-          </div>
+          <Loader label="Gathering confessions…" />
         ) : error ? (
           <div className="text-center py-20 px-5 text-gray-4 font-sans">
             <div className="font-serif text-[1.8rem] text-foreground/70 mb-2">

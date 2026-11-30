@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
+import Loader from "@/components/Loader";
 import { timeAgo } from "@/lib/kanchi-ui";
 
 interface NotificationItem {
@@ -108,7 +109,7 @@ export default function NotificationsPage() {
 
       <div className="px-6 sm:px-7">
         {loading ? (
-          <div className="py-12 font-sans text-gray-4">Loading…</div>
+          <Loader />
         ) : visible.length === 0 ? (
           <div className="text-center py-20 font-sans text-gray-4">
             <div className="font-serif text-[2rem] text-foreground/70">

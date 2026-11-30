@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import Loader from "@/components/Loader";
 import PostCard from "@/components/PostCard";
 import { MOOD_DOT, Mood, PostItem } from "@/lib/kanchi-ui";
 
@@ -78,7 +79,7 @@ export default function ProfilePage() {
 
       <div className="px-4 sm:px-6">
         {loading ? (
-          <div className="py-12 font-sans text-gray-4">Loading…</div>
+          <Loader label="Loading your space…" />
         ) : !profile ? (
           <div className="text-center py-20 font-sans text-gray-4">
             <div className="font-serif text-[1.8rem] text-foreground/70 mb-2">

@@ -3,6 +3,7 @@
 import React, { Suspense, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import Loader from "@/components/Loader";
 import PostCard from "@/components/PostCard";
 import {
   MOODS,
@@ -107,9 +108,7 @@ function ExploreContent() {
         ) : mood ? (
           <div>
             {loading ? (
-              <div className="py-12 text-center text-gray-4 font-sans">
-                Loading…
-              </div>
+              <Loader label="Finding confessions…" />
             ) : posts.length === 0 ? (
               <div className="text-center py-20 text-gray-4 font-sans">
                 <div className="font-serif text-[2rem] text-foreground/70">
@@ -163,7 +162,7 @@ function ExploreContent() {
             </h2>
 
             {loading ? (
-              <div className="py-8 text-gray-4 font-sans">Loading…</div>
+              <Loader />
             ) : (
               <div>
                 {posts.slice(0, 5).map((p, i) => (
@@ -198,11 +197,7 @@ function ExploreContent() {
 
 export default function ExplorePage() {
   return (
-    <Suspense
-      fallback={
-        <div className="p-6 font-sans text-gray-4">Loading explore…</div>
-      }
-    >
+    <Suspense fallback={<Loader />}>
       <ExploreContent />
     </Suspense>
   );
