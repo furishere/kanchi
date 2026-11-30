@@ -5,27 +5,29 @@ import "./globals.css";
 const publicSans = Public_Sans({
   variable: "--font-public-sans",
   subsets: ["latin"],
-  weight:["400","500","600","700","800"],
-  display: 'swap',
+  weight: ["400", "500", "600"],
+  display: "swap",
 });
 
 const newsreader = Newsreader({
   variable: "--font-newsreader",
-  style : ['normal','italic'],
+  style: ["normal", "italic"],
   subsets: ["latin"],
-  display: 'swap',
+  weight: ["300", "400", "500", "600", "700"],
+  display: "swap",
 });
 
 const ibmplexmono = IBM_Plex_Mono({
-  variable: '--font-ibm-plex-mono',
-  weight: ['400', '500', '700'],
-  subsets: ['latin'],
-  display: 'swap',
+  variable: "--font-ibm-plex-mono",
+  weight: ["400", "500"],
+  subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "kanchi",
-  description: "A serious social platform where users can anonymously share emotions, confessions, thoughts, and experiences in real time.",
+  title: "Kanchi — say it here. nobody will know it was you.",
+  description:
+    "Kanchi is an anonymous place to say what you can't say anywhere else.",
 };
 
 export default function RootLayout({
@@ -39,10 +41,8 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${publicSans.variable} ${ibmplexmono.variable} ${newsreader.variable} antialiased`}
     >
-      <body className="bg-background text-foreground">
-      <main>
-      {children}  
-      </main>
+      <body className="bg-background text-foreground min-h-screen overflow-x-hidden">
+        {children}
       </body>
     </html>
   );
