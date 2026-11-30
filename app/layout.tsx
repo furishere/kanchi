@@ -1,27 +1,57 @@
+
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, Newsreader, Public_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import PwaRegister from "@/components/PwaRegister";
 import "./globals.css";
 
-const publicSans = Public_Sans({
+const publicSans = localFont({
+  src: [
+    {
+      path: "../public/fonts/public-sans/PublicSans-Variable.ttf",
+      style: "normal",
+      weight: "400 600",
+    },
+    {
+      path: "../public/fonts/public-sans/PublicSans-Italic-Variable.ttf",
+      style: "italic",
+      weight: "400 600",
+    },
+  ],
   variable: "--font-public-sans",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
   display: "swap",
 });
 
-const newsreader = Newsreader({
+const newsreader = localFont({
+  src: [
+    {
+      path: "../public/fonts/newsreader/newsreader-variable.ttf",
+      style: "normal",
+      weight: "300 700",
+    },
+    {
+      path: "../public/fonts/newsreader/newsreader-italic-variable.ttf",
+      style: "italic",
+      weight: "300 700",
+    },
+  ],
   variable: "--font-newsreader",
-  style: ["normal", "italic"],
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
   display: "swap",
 });
 
-const ibmplexmono = IBM_Plex_Mono({
+const ibmplexmono = localFont({
+  src: [
+    {
+      path: "../public/fonts/ibm-plex-mono/IBMPlexMono-Regular.ttf",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../public/fonts/ibm-plex-mono/IBMPlexMono-Medium.ttf",
+      weight: "500",
+      style: "normal",
+    },
+  ],
   variable: "--font-ibm-plex-mono",
-  weight: ["400", "500"],
-  subsets: ["latin"],
   display: "swap",
 });
 
