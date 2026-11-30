@@ -1,5 +1,5 @@
-const CACHE_NAME = "kanchi-v1";
-const PRECACHE_URLS = ["/offline.html", "/icon.svg", "/icon-maskable.svg"];
+const CACHE_NAME = "kanchi-v2";
+const PRECACHE_URLS = ["/offline.html", "/icons/logo.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -45,8 +45,7 @@ self.addEventListener("fetch", (event) => {
   // Static Next.js assets & icons: cache-first with background update
   if (
     url.pathname.startsWith("/_next/static/") ||
-    url.pathname === "/icon.svg" ||
-    url.pathname === "/icon-maskable.svg"
+    url.pathname.startsWith("/icons/")
   ) {
     event.respondWith(
       caches.match(request).then((cached) => {
