@@ -1,5 +1,5 @@
 "use client";
-
+import { apiFetch } from "@/lib/api-fetch";
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import {
@@ -37,7 +37,7 @@ export default function PostCard({
 
   useEffect(() => {
     let active = true;
-    fetch(`/api/posts/${post.id}/reactions`, { credentials: "include" })
+    apiFetch(`/api/posts/${post.id}/reactions`)
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
         if (!active || !d?.reactions) return;
@@ -54,12 +54,11 @@ export default function PostCard({
 
   async function react(type: "FELT" | "WARM") {
     try {
-      const res = await fetch(`/api/posts/${post.id}/reactions`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        credentials: "include",
-        body: JSON.stringify({ type }),
-      });
+      const res = await apiFetch(`/api/posts/${post.id}/reactions`, {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ type }),
+});
       if (res.status === 401) {
         window.location.href = "/login";
         return;
@@ -80,89 +79,103 @@ export default function PostCard({
   }
 
   async function toggleSave() {
-    try {
-      const res = await fetch(`/api/posts/${post.id}/save`, {
-        method: saved ? "DELETE" : "POST",
-        credentials: "include",
-      });
-      if (res.status === 401) {
-        window.location.href = "/login";
-        return;
-      }
-      if (res.ok) setSaved(!saved);
-    } catch {
-      // ignore
+  try {
+    const res = await apiFetch(`/api/posts/${post.id}/save`, {
+      method: saved ? "DELETE" : "POST",
+    });
+
+    if (res.status === 401) {
+      window.location.href = "/login";
+      return;
     }
+
+    if (res.ok) setSaved(!saved);
+  } catch {
+    // ignore
   }
+}
 
   async function handleDelete() {
-    if (busy) return;
-    setBusy(true);
-    try {
-      const res = await fetch(`/api/posts/${post.id}`, {
-        method: "DELETE",
-        credentials: "include",
-      });
-      if (res.ok) {
-        setMenuOpen(false);
-        onDeleted?.(post.id);
-      }
-    } finally {
-      setBusy(false);
+  if (busy) return;
+
+  setBusy(true);
+
+  try {
+    const res = await apiFetch(`/api/posts/${post.id}`, {
+      method: "DELETE",
+    });
+
+    if (res.ok) {
+      setMenuOpen(false);
+      onDeleted?.(post.id);
     }
+  } finally {
+    setBusy(false);
   }
+}
 
   async function handleMute() {
-    if (busy) return;
-    setBusy(true);
-    try {
-      const res = await fetch(`/api/posts/${post.id}/mute`, {
-        method: "POST",
-        credentials: "include",
-      });
-      if (res.status === 401) {
-        window.location.href = "/login";
-        return;
-      }
-      if (res.ok) {
-        setMenuOpen(false);
-        onDeleted?.(post.id);
-      }
-    } finally {
-      setBusy(false);
+  if (busy) return;
+
+  setBusy(true);
+
+  try {
+    const res = await apiFetch(`/api/posts/${post.id}/mute`, {
+      method: "POST",
+    });
+
+    if (res.status === 401) {
+      window.location.href = "/login";
+      return;
     }
+
+    if (res.ok) {
+      setMenuOpen(false);
+      onDeleted?.(post.id);
+    }
+  } finally {
+    setBusy(false);
   }
+}
 
   async function submitReport(e: React.FormEvent) {
-    e.preventDefault();
-    setBusy(true);
-    setReportMsg(null);
-    try {
-      const res = await fetch("/api/reports", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        credentials: "include",
-        body: JSON.stringify({ postId: post.id, reason: reportReason }),
-      });
-      if (res.status === 401) {
-        window.location.href = "/login";
-        return;
-      }
-      const data = await res.json().catch(() => null);
-      if (!res.ok) {
-        setReportMsg(data?.message || "Could not send report.");
-        return;
-      }
-      setReportMsg("Reported. A moderator will take a look.");
-      setTimeout(() => {
-        setReportOpen(false);
-        setReportMsg(null);
-      }, 1200);
-    } finally {
-      setBusy(false);
-    }
-  }
+  e.preventDefault();
 
+  setBusy(true);
+  setReportMsg(null);
+
+  try {
+    const res = await apiFetch("/api/reports", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        postId: post.id,
+        reason: reportReason,
+      }),
+    });
+
+    if (res.status === 401) {
+      window.location.href = "/login";
+      return;
+    }
+
+    const data = await res.json().catch(() => null);
+
+    if (!res.ok) {
+      setReportMsg(data?.message || "Could not send report.");
+      return;
+    }
+
+    setReportMsg("Reported. A moderator will take a look.");
+
+    setTimeout(() => {
+      setReportOpen(false);
+      setReportMsg(null);
+    }, 1200);
+  } finally {
+    setBusy(false);
+  }
+}
   return (
     <>
       <article

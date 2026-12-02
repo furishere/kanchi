@@ -1,5 +1,5 @@
 "use client";
-
+import { apiFetch } from "@/lib/api-fetch";
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { MOODS, MOOD_DOT, Mood, applyTheme, initTheme } from "@/lib/kanchi-ui";
@@ -49,10 +49,10 @@ export default function SettingsPage() {
 
     async function load() {
       const [meRes, setRes, muteRes] = await Promise.all([
-        fetch("/api/auth/me", { credentials: "include" }),
-        fetch("/api/settings", { credentials: "include" }),
-        fetch("/api/users/muted", { credentials: "include" }),
-      ]);
+  apiFetch("/api/auth/me"),
+  apiFetch("/api/settings"),
+  apiFetch("/api/users/muted"),
+]);
 
       if (meRes.ok) {
         const d = await meRes.json();
@@ -80,12 +80,11 @@ export default function SettingsPage() {
 
   async function patchSettings(patch: Partial<SettingsState>, msg: string) {
     setSettings((prev) => ({ ...prev, ...patch }));
-    const res = await fetch("/api/settings", {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      credentials: "include",
-      body: JSON.stringify(patch),
-    });
+    const res = await apiFetch("/api/settings", {
+  method: "PATCH",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify(patch),
+});
     if (res.ok) showToast(msg);
   }
 
@@ -106,10 +105,9 @@ export default function SettingsPage() {
   }
 
   async function unmuteUser(id: string) {
-    const res = await fetch(`/api/users/${id}/mute`, {
-      method: "DELETE",
-      credentials: "include",
-    });
+    const res = await apiFetch(`/api/users/${id}/mute`, {
+  method: "DELETE",
+});
     if (res.ok) {
       setMutedUsers((prev) => prev.filter((u) => u.mutedUserId !== id));
       showToast("Unmuted");
@@ -127,12 +125,11 @@ export default function SettingsPage() {
       setPwMsg("Passwords don't match.");
       return;
     }
-    const res = await fetch("/api/auth/change-password", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      credentials: "include",
-      body: JSON.stringify({ currentPassword, newPassword }),
-    });
+    const res = await apiFetch("/api/auth/change-password", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ currentPassword, newPassword }),
+});
     const data = await res.json().catch(() => null);
     if (!res.ok) {
       setPwMsg(data?.message || "Could not update password.");
@@ -155,12 +152,11 @@ export default function SettingsPage() {
 
   async function handleDeleteAccount() {
     setDelError(null);
-    const res = await fetch("/api/auth/delete-account", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      credentials: "include",
-      body: JSON.stringify({ password: delPassword }),
-    });
+    const res = await apiFetch("/api/auth/delete-account", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ password: delPassword }),
+});
     const data = await res.json().catch(() => null);
     if (!res.ok) {
       setDelError(data?.message || "Could not delete account.");

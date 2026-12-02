@@ -1,5 +1,5 @@
 "use client";
-
+import { apiFetch } from "@/lib/api-fetch";
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Loader from "@/components/Loader";
@@ -32,9 +32,9 @@ export default function ProfilePage() {
       setLoading(true);
       try {
         const [profRes, savedRes] = await Promise.all([
-          fetch("/api/profile", { credentials: "include" }),
-          fetch("/api/saved-posts", { credentials: "include" }),
-        ]);
+  apiFetch("/api/profile"),
+  apiFetch("/api/saved-posts"),
+]);
 
         if (profRes.ok) {
           const d = await profRes.json();

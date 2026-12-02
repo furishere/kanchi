@@ -1,5 +1,5 @@
 "use client";
-
+import { apiFetch } from "@/lib/api-fetch";
 import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
@@ -27,9 +27,9 @@ export default function PostDetailPage() {
     setLoading(true);
     try {
       const [postRes, commRes] = await Promise.all([
-        fetch(`/api/posts/${postId}`, { credentials: "include" }),
-        fetch(`/api/posts/${postId}/comments`, { credentials: "include" }),
-      ]);
+  apiFetch(`/api/posts/${postId}`),
+  apiFetch(`/api/posts/${postId}/comments`),
+]);
       if (postRes.ok) {
         const pData = await postRes.json();
         setPost(pData.post ?? pData);
@@ -55,15 +55,14 @@ export default function PostDetailPage() {
     setSending(true);
     setError(null);
     try {
-      const res = await fetch(`/api/posts/${postId}/comments`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        credentials: "include",
-        body: JSON.stringify({
-          body: replyBody.trim(),
-          parentId: replyTo,
-        }),
-      });
+      const res = await apiFetch(`/api/posts/${postId}/comments`, {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({
+    body: replyBody.trim(),
+    parentId: replyTo,
+  }),
+});
       if (res.status === 401) {
         window.location.href = "/login";
         return;
@@ -82,12 +81,15 @@ export default function PostDetailPage() {
   }
 
   async function deleteComment(commentId: string) {
-    const res = await fetch(`/api/posts/${postId}/comments/${commentId}`, {
+  const res = await apiFetch(
+    `/api/posts/${postId}/comments/${commentId}`,
+    {
       method: "DELETE",
-      credentials: "include",
-    });
-    if (res.ok) await loadData();
-  }
+    }
+  );
+
+  if (res.ok) await loadData();
+}
 
   const roots = comments.filter((c) => !c.parentId);
   const repliesByParent = (parentId: string) =>

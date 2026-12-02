@@ -1,5 +1,5 @@
 "use client";
-
+import { apiFetch } from "@/lib/api-fetch";
 import React, { useCallback, useEffect, useState } from "react";
 import Loader from "@/components/Loader";
 import PostCard from "@/components/PostCard";
@@ -28,9 +28,7 @@ export default function HomePage() {
         if (mood) params.set("mood", mood);
         if (nextCursor) params.set("cursor", nextCursor);
 
-        const res = await fetch(`/api/posts?${params.toString()}`, {
-          credentials: "include",
-        });
+        const res = await apiFetch(`/api/posts?${params.toString()}`);
         if (!res.ok) {
           const err = await res.json().catch(() => null);
           setError(err?.message || "Could not load confessions from the server.");

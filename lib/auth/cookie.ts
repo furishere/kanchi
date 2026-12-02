@@ -7,7 +7,7 @@ const REFRESH_COOKIE_NAME = "refresh_token";
 const isProduction = process.env.NODE_ENV === "production";
 
 const ACCESS_MAX_AGE = 15 * 60;
-const REFRESH_MAX_AGE = 7 * 24 * 60 * 60;
+const REFRESH_MAX_AGE = 30 * 24 * 60 * 60;
 
 const cookieOptions = {
   httpOnly: true,

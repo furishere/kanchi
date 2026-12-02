@@ -1,5 +1,5 @@
 "use client";
-
+import { apiFetch } from "@/lib/api-fetch";
 import React, { useCallback, useEffect, useState } from "react";
 import Loader from "@/components/Loader";
 
@@ -31,7 +31,7 @@ export default function ModerationPage() {
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch("/api/mod/reports", { credentials: "include" });
+      const res = await apiFetch("/api/mod/reports");
       if (res.status === 403 || res.status === 401) {
         setError("Moderators only.");
         setReports([]);
@@ -53,16 +53,16 @@ export default function ModerationPage() {
   }, [loadReports]);
 
   async function resolveReport(id: string, hideContent: boolean) {
-    const res = await fetch(`/api/mod/reports/${id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      credentials: "include",
-      body: JSON.stringify({ hideContent }),
-    });
-    if (res.ok) {
-      setReports((prev) => prev.filter((r) => r.id !== id));
-    }
+  const res = await apiFetch(`/api/mod/reports/${id}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ hideContent }),
+  });
+
+  if (res.ok) {
+    setReports((prev) => prev.filter((r) => r.id !== id));
   }
+}
 
   return (
     <div>

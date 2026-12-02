@@ -1,5 +1,5 @@
 "use client";
-
+import { apiFetch } from "@/lib/api-fetch";
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { MOODS, MOOD_DOT, Mood, PostItem, applyTheme, initTheme } from "@/lib/kanchi-ui";
@@ -37,27 +37,27 @@ export default function LandingPage() {
 
   useEffect(() => {
     setDark(initTheme());
-    fetch("/api/auth/me", { credentials: "include" })
-      .then((r) => {
-        if (r.ok) setLoggedIn(true);
-      })
-      .catch(() => {});
+    apiFetch("/api/auth/me")
+  .then((r) => {
+    if (r.ok) setLoggedIn(true);
+  })
+  .catch(() => {});
 
-    fetch("/api/explore?sort=trending&limit=3", { credentials: "include" })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => {
-        if (Array.isArray(d?.posts) && d.posts.length > 0) {
-          setWallPosts(
-            (d.posts as PostItem[]).slice(0, 3).map((p) => ({
-              id: p.id,
-              body: p.body,
-              mood: p.mood,
-              feltCount: p.feltCount,
-            }))
-          );
-        }
-      })
-      .catch(() => {});
+apiFetch("/api/explore?sort=trending&limit=3")
+  .then((r) => (r.ok ? r.json() : null))
+  .then((d) => {
+    if (Array.isArray(d?.posts) && d.posts.length > 0) {
+      setWallPosts(
+        (d.posts as PostItem[]).slice(0, 3).map((p) => ({
+          id: p.id,
+          body: p.body,
+          mood: p.mood,
+          feltCount: p.feltCount,
+        }))
+      );
+    }
+  })
+  .catch(() => {});
   }, []);
 
   function toggleTheme() {

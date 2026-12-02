@@ -56,11 +56,11 @@ const ibmplexmono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Kanchi — say it here. nobody will know it was you.",
+  title: "Kanchi",
   description:
     "Kanchi is an anonymous place to say what you can't say anywhere else.",
   manifest: "/manifest.webmanifest",
-  icons: {
+    icons: {
     icon: "/icons/logo.png",
     apple: "/icons/logo.png",
   },
@@ -69,6 +69,9 @@ export const metadata: Metadata = {
     statusBarStyle: "black-translucent",
     title: "Kanchi",
   },
+  verification : {
+    google : "google96138d40c4dcec9a"
+  }
 };
 
 export const viewport: Viewport = {

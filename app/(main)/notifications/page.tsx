@@ -1,5 +1,5 @@
 "use client";
-
+import { apiFetch } from "@/lib/api-fetch";
 import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import Loader from "@/components/Loader";
@@ -25,7 +25,7 @@ export default function NotificationsPage() {
   const loadNotifications = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await fetch("/api/notifications", { credentials: "include" });
+      const res = await apiFetch("/api/notifications");
       if (!res.ok) return;
       const data = await res.json();
       setItems(data.notifications ?? []);
@@ -39,24 +39,24 @@ export default function NotificationsPage() {
   }, [loadNotifications]);
 
   async function markAllRead() {
-    const res = await fetch("/api/notifications/read-all", {
-      method: "PATCH",
-      credentials: "include",
-    });
-    if (res.ok) {
-      setItems((prev) => prev.map((n) => ({ ...n, read: true })));
-    }
+  const res = await apiFetch("/api/notifications/read-all", {
+    method: "PATCH",
+  });
+
+  if (res.ok) {
+    setItems((prev) => prev.map((n) => ({ ...n, read: true })));
   }
+}
 
   async function markOneRead(id: string) {
-    setItems((prev) =>
-      prev.map((n) => (n.id === id ? { ...n, read: true } : n))
-    );
-    await fetch(`/api/notifications/${id}`, {
-      method: "PATCH",
-      credentials: "include",
-    }).catch(() => {});
-  }
+  setItems((prev) =>
+    prev.map((n) => (n.id === id ? { ...n, read: true } : n))
+  );
+
+  await apiFetch(`/api/notifications/${id}`, {
+    method: "PATCH",
+  }).catch(() => {});
+}
 
   const textFor = (n: NotificationItem) => {
     if (n.message) return n.message;

@@ -1,5 +1,5 @@
 "use client";
-
+import { apiFetch } from "@/lib/api-fetch";
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { MOODS, MOOD_DOT, Mood, PostItem } from "@/lib/kanchi-ui";
@@ -9,7 +9,7 @@ export default function RightSidebar() {
 
   useEffect(() => {
     let active = true;
-    fetch("/api/posts?limit=50", { credentials: "include" })
+    apiFetch("/api/posts?limit=50")
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
         if (!active || !Array.isArray(data?.posts)) return;

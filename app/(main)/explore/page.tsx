@@ -1,5 +1,5 @@
 "use client";
-
+import { apiFetch } from "@/lib/api-fetch";
 import React, { Suspense, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -35,9 +35,7 @@ function ExploreContent() {
       const params = new URLSearchParams({ limit: "25", sort: "trending" });
       if (mood) params.set("mood", mood);
 
-      const res = await fetch(`/api/explore?${params.toString()}`, {
-        credentials: "include",
-      });
+      const res = await apiFetch(`/api/explore?${params.toString()}`);
       if (!res.ok) return;
       const data = await res.json();
       setPosts(data.posts ?? []);

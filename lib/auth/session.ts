@@ -7,7 +7,7 @@ import {
   type TokenPayload,
 } from "@/lib/auth/token";
 
-const REFRESH_TOKEN_EXPIRY = 7 * 24 * 60 * 60 * 1000;
+const REFRESH_TOKEN_EXPIRY = 30 * 24 * 60 * 60 * 1000;
 
 export function hashRefreshToken(token: string): string {
   return createHash("sha256").update(token).digest("hex");
@@ -122,6 +122,7 @@ export async function rotateRefreshToken(
     },
     data: {
       refreshTokenHash: newHash,
+      expiresAt: new Date(now.getTime() + REFRESH_TOKEN_EXPIRY),
     },
   });
 

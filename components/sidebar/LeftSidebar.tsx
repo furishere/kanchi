@@ -1,5 +1,5 @@
 "use client";
-
+import { apiFetch } from "@/lib/api-fetch";
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -75,9 +75,9 @@ export default function LeftSidebar() {
     async function loadSidebarData() {
       try {
         const [meRes, unreadRes] = await Promise.all([
-          fetch("/api/auth/me", { credentials: "include" }),
-          fetch("/api/notifications/unread-count", { credentials: "include" }),
-        ]);
+  apiFetch("/api/auth/me"),
+  apiFetch("/api/notifications/unread-count"),
+]);
 
         if (!active) return;
 
@@ -141,18 +141,17 @@ export default function LeftSidebar() {
     setSubmitError(null);
 
     try {
-      const res = await fetch("/api/posts", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        credentials: "include",
-        body: JSON.stringify({
-          body: body.trim(),
-          mood,
-          contentWarning: cwEnabled
-            ? contentWarning.trim() || "heavy topic"
-            : null,
-        }),
-      });
+      const res = await apiFetch("/api/posts", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({
+    body: body.trim(),
+    mood,
+    contentWarning: cwEnabled
+      ? contentWarning.trim() || "heavy topic"
+      : null,
+  }),
+});
 
       if (res.status === 401) {
         router.push("/login");
