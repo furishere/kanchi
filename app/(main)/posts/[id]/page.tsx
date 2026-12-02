@@ -11,12 +11,21 @@ import {
   timeAgo,
 } from "@/lib/kanchi-ui";
 
+type CommentReply = Pick<
+  CommentItem,
+  "id" | "body" | "parentId" | "createdAt"
+>;
+
+type CommentWithReplies = CommentItem & {
+  replies?: CommentReply[];
+};
+
 export default function PostDetailPage() {
   const params = useParams<{ id: string }>();
   const postId = params.id;
 
   const [post, setPost] = useState<PostItem | null>(null);
-  const [comments, setComments] = useState<CommentItem[]>([]);
+  const [comments, setComments] = useState<CommentWithReplies[]>([]);
   const [loading, setLoading] = useState(true);
   const [replyBody, setReplyBody] = useState("");
   const [replyTo, setReplyTo] = useState<string | null>(null);
@@ -91,9 +100,7 @@ export default function PostDetailPage() {
   if (res.ok) await loadData();
 }
 
-  const roots = comments.filter((c) => !c.parentId);
-  const repliesByParent = (parentId: string) =>
-    comments.filter((c) => c.parentId === parentId);
+  const roots = comments;
 
   return (
     <div>
@@ -142,7 +149,7 @@ export default function PostDetailPage() {
                 <div>
                   {roots.map((c) => {
                     const name = "Anonymous";
-                    const children = repliesByParent(c.id);
+                    const children = c.replies ?? [];
                     return (
                       <div key={c.id}>
                         <div className="flex gap-3 py-4 border-b border-gray-2">

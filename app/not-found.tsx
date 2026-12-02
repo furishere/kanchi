@@ -1,7 +1,4 @@
 
-import Link from "next/link";
-import { ArrowLeft, Compass } from "lucide-react";
-
 export default function NotFound() {
   return (
     <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-background px-6 text-foreground">

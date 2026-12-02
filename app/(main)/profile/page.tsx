@@ -104,7 +104,7 @@ export default function ProfilePage() {
                     @{profile.username}
                   </h2>
                   <p className="font-sans text-[0.85rem] text-gray-4">
-                    Each confession gets a new random name. This username is
+                    This username is
                     only shown to you.
                   </p>
                 </div>
