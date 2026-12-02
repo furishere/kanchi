@@ -4,6 +4,9 @@ import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import Loader from "@/components/Loader";
 import { timeAgo } from "@/lib/kanchi-ui";
+import Comment from "@/components/svg/Comment";
+import Hand from "@/components/svg/Hand";
+import Heart from "@/components/svg/Heart";
 
 interface NotificationItem {
   id: string;
@@ -129,11 +132,11 @@ export default function NotificationsPage() {
                   )}
                   <div className="w-9 h-9 rounded-full border border-border grid place-items-center text-gray-4 shrink-0">
                     {n.type === "FELT"
-                      ? "♡"
+                      ? <Heart />
                       : n.type === "WARM"
-                      ? "✋"
+                      ? <Hand />
                       : n.type === "REPLY"
-                      ? "💬"
+                      ? <Comment />
                       : "✓"}
                   </div>
                   <div className="flex-1 min-w-0">
