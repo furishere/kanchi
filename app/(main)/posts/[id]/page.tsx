@@ -136,11 +136,6 @@ export default function PostDetailPage() {
             <section className="mt-6">
               <h2 className="font-serif text-[1.5rem] font-normal">Replies</h2>
 
-              <div className="mt-4 mb-2 p-3.5 rounded-[6px] bg-surface border border-border font-sans text-[0.88rem]">
-                Be gentle. You don&apos;t need to fix anything. Sometimes
-                &quot;me too&quot; is the whole answer.
-              </div>
-
               {roots.length === 0 ? (
                 <p className="font-sans text-[0.85rem] text-gray-4 py-5">
                   No replies yet.
